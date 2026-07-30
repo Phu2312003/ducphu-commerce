@@ -1,0 +1,157 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Validate frontend
+        run: npm run validate
+
+      - name: Audit production dependencies
+        run: npm run audit
+
+  e2e:
+    name: Browser smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser smoke tests
+        run: npm run test:e2e
+
+  backend:
+    name: Backend lint and isolated tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: fileinfo, gd, mbstring, pdo_sqlite
+          coverage: none
+
+      - name: Lint PHP files
+        shell: bash
+        run: find backend -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run backend tests that do not require MySQL
+        run: php backend/tests/run.php
+
+  backend-mysql:
+    name: Backend MySQL integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --user=root --password=root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_mysql
+          coverage: none
+
+      - name: Create isolated databases
+        shell: bash
+        run: |
+          mysql \
+            --host=127.0.0.1 \
+            --port=3306 \
+            --user=root \
+            --password=root \
+            --execute="
+              CREATE DATABASE codex_media_test_ci
+                CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+              CREATE DATABASE codex_payos_test_ci
+                CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+            "
+          mysql --host=127.0.0.1 --port=3306 --user=root --password=root \
+            codex_media_test_ci < backend/database/schema.sql
+          mysql --host=127.0.0.1 --port=3306 --user=root --password=root \
+            codex_payos_test_ci < backend/database/schema.sql
+
+      - name: Test product gallery transactions on MySQL
+        env:
+          APP_ENV: testing
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: codex_media_test_ci
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: php backend/tests/product_gallery_integration_test.php
+
+      - name: Test PayOS and order transactions on MySQL
+        env:
+          APP_ENV: testing
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: codex_payos_test_ci
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: php backend/tests/payos_repository_integration_test.php

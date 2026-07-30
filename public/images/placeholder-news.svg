@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="News image placeholder">
+  <rect width="1000" height="600" fill="#f1f5f9"/>
+  <rect x="110" y="90" width="780" height="420" rx="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+  <rect x="168" y="150" width="240" height="260" rx="28" fill="#2563eb"/>
+  <rect x="455" y="162" width="360" height="34" rx="17" fill="#0f172a"/>
+  <rect x="455" y="230" width="320" height="24" rx="12" fill="#94a3b8"/>
+  <rect x="455" y="284" width="360" height="24" rx="12" fill="#cbd5e1"/>
+  <rect x="455" y="338" width="270" height="24" rx="12" fill="#cbd5e1"/>
+</svg>

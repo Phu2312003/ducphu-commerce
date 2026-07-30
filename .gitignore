@@ -1,0 +1,59 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+.vite/
+.npm/
+.pnpm-store/
+.eslintcache
+*.tsbuildinfo
+test-results/
+playwright-report/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Local environment files (keep safe templates)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!backend/.env.production.example
+backend/database/create_admin.sql
+
+# Generated release packages and local tooling output
+deploy/
+tmp/
+*.log
+*.zip
+*.tar
+*.tar.gz
+
+# Frontend bundles copied into the PHP public directory
+backend/public/assets/
+backend/public/index.html
+backend/public/index-*.js
+backend/public/index-*.css
+
+# Runtime state
+backend/storage/*
+!backend/storage/rate-limit/
+backend/storage/rate-limit/*
+!backend/storage/rate-limit/.gitkeep
+
+# User-uploaded media. Keep server protection and the empty directory marker.
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+!backend/public/uploads/.htaccess
+
+# Internal assistant/development context
+PHU_CODEX_CONTEXT.md
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

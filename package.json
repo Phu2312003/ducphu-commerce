@@ -1,0 +1,60 @@
+{
+  "name": "ducphu-commerce",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "npm@11.6.2",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint src e2e vite.config.ts vitest.config.ts playwright.config.ts",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"e2e/**/*.ts\" \"scripts/*.mjs\" vite.config.ts vitest.config.ts playwright.config.ts eslint.config.js \"tsconfig*.json\" package.json",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"e2e/**/*.ts\" \"scripts/*.mjs\" vite.config.ts vitest.config.ts playwright.config.ts eslint.config.js \"tsconfig*.json\" package.json",
+    "check": "npm run typecheck && npm run lint",
+    "test": "node scripts/run-vitest.mjs run",
+    "test:watch": "node scripts/run-vitest.mjs",
+    "test:coverage": "node scripts/run-vitest.mjs run --coverage",
+    "test:e2e": "node scripts/run-playwright.mjs",
+    "audit": "node scripts/audit-production.mjs",
+    "validate": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "0.487.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "7.18.2",
+    "sonner": "2.0.3",
+    "tw-animate-css": "1.3.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.62.0",
+    "@tailwindcss/vite": "4.1.12",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "24.10.1",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "@vitest/coverage-v8": "4.1.10",
+    "eslint": "10.8.0",
+    "eslint-plugin-jest-dom": "5.6.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.3",
+    "eslint-plugin-testing-library": "7.16.2",
+    "globals": "16.5.0",
+    "jsdom": "26.1.0",
+    "prettier": "3.9.0",
+    "tailwindcss": "4.1.12",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.65.0",
+    "vite": "6.4.3",
+    "vitest": "4.1.10"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
