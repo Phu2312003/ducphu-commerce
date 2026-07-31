@@ -31,6 +31,13 @@
 | Payment | PayOS API, HMAC webhook, polling trạng thái, reconciliation CLI |
 | Deployment | Apache/LiteSpeed, `.htaccess`, cPanel shared hosting |
 
+## Quy mô đã kiểm chứng
+
+- 66 REST API routes trên 19 bảng MySQL quan hệ.
+- 19 frontend unit/component tests trong 9 test files và 2 Playwright browser-smoke flows.
+- 8 backend test suites không phụ thuộc MySQL và 2 MySQL integration suites cô lập.
+- 4 GitHub Actions quality gates cho frontend, browser smoke, backend và MySQL integration; bản phát hành công khai hiện tại là [v1.0.0](https://github.com/Phu2312003/ducphu-commerce/releases/tag/v1.0.0).
+
 ## Kiến trúc
 
 ```mermaid
