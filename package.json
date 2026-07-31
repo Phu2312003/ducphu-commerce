@@ -2,6 +2,15 @@
   "name": "ducphu-commerce",
   "private": true,
   "version": "1.0.0",
+  "author": "Luong Duc Phu <luongducphucv@gmail.com>",
+  "homepage": "https://ducphupersonal.io.vn/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Phu2312003/ducphu-commerce.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Phu2312003/ducphu-commerce/issues"
+  },
   "type": "module",
   "packageManager": "npm@11.6.2",
   "scripts": {

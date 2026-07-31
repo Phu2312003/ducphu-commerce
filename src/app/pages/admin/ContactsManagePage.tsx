@@ -48,7 +48,7 @@ export function ContactsManagePage() {
   const openReply = (item: ContactItem) => {
     setReplyingId(item.id)
     setReplyForm({
-      subject: item.subject ? `Re: ${item.subject}` : 'Phản hồi liên hệ từ ShoppeDucPhu',
+      subject: item.subject ? `Re: ${item.subject}` : 'Phản hồi liên hệ từ DucPhu Commerce',
       message: '',
     })
   }

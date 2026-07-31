@@ -1,5 +1,8 @@
+import { ExternalLink, Github, Mail, MapPin, Phone } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useSite } from '../../../contexts/SiteContext'
 import type { PageContent } from '../../../types'
+import { developerProfile, resolveDeveloperContact } from '../../data/developerProfile'
 import { storefrontService } from '../../services/storefront'
 import { Button } from '../../components/shared/Button'
 import { Input } from '../../components/shared/Input'
@@ -7,6 +10,8 @@ import { PageLoader } from '../../components/shared/PageLoader'
 import { getErrorMessage } from '../../utils/error'
 
 export function ContactPage() {
+  const { bootstrap } = useSite()
+  const contact = resolveDeveloperContact(bootstrap?.settings)
   const [page, setPage] = useState<PageContent | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -57,16 +62,60 @@ export function ContactPage() {
         )}
         <div className="p-8">
           <h1 className="text-3xl font-bold text-slate-900">
-            {page?.title || 'Liên hệ với chúng tôi'}
+            {page?.title || `Liên hệ với ${developerProfile.name}`}
           </h1>
           <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600">
-            {page?.summary || page?.content}
+            {page?.summary ||
+              'Trao đổi về cơ hội Full-stack, dự án DucPhu Commerce hoặc các nội dung kỹ thuật liên quan.'}
           </p>
+          {page?.content && (
+            <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600">
+              {page.content}
+            </p>
+          )}
+
+          <div className="mt-7 grid gap-4 border-t border-slate-200 pt-6 text-sm text-slate-700">
+            <a
+              href={contact.phone.href}
+              className="flex items-center gap-3 transition hover:text-blue-600"
+            >
+              <Phone className="h-4 w-4 text-blue-600" /> {contact.phone.display}
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              className="flex items-center gap-3 transition hover:text-blue-600"
+            >
+              <Mail className="h-4 w-4 text-blue-600" /> {contact.email}
+            </a>
+            <p className="flex items-center gap-3">
+              <MapPin className="h-4 w-4 text-blue-600" /> {contact.location}
+            </p>
+            <a
+              href={developerProfile.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 transition hover:text-blue-600"
+            >
+              <Github className="h-4 w-4 text-blue-600" /> GitHub
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={developerProfile.portfolioUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-3 transition hover:text-blue-600"
+            >
+              <ExternalLink className="h-4 w-4 text-blue-600" /> Portfolio cá nhân
+            </a>
+          </div>
         </div>
       </div>
 
       <form onSubmit={submit} className="rounded-[2rem] bg-white p-8 shadow-sm">
-        <h2 className="text-2xl font-bold text-slate-900">Gửi yêu cầu tư vấn</h2>
+        <h2 className="text-2xl font-bold text-slate-900">Gửi tin nhắn</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-500">
+          Nội dung được lưu trong Admin CMS để theo dõi và phản hồi.
+        </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <Input
             label="Họ và tên"

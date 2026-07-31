@@ -3,5 +3,5 @@
   <rect x="144" y="180" width="512" height="392" rx="40" fill="#ffffff" stroke="#bfdbfe" stroke-width="6"/>
   <path d="M228 500 340 380l86 88 66-70 94 102" fill="none" stroke="#2563eb" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="515" cy="302" r="45" fill="#93c5fd"/>
-  <text x="400" y="660" text-anchor="middle" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="36" font-weight="700">ShoppeDucPhu</text>
+  <text x="400" y="660" text-anchor="middle" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="36" font-weight="700">DucPhu Commerce</text>
 </svg>

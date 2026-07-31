@@ -159,6 +159,11 @@ test('storefront renders, navigates to the catalog, and keeps a guest cart local
     })
   ).toBeVisible()
   await expect(page.getByText(product.name)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lương Đức Phú' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Xem hồ sơ tác giả/ })).toHaveAttribute(
+    'href',
+    '/about'
+  )
 
   await page.getByRole('link', { name: 'Sản phẩm', exact: true }).click()
 

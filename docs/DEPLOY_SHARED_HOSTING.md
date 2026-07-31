@@ -73,6 +73,11 @@ Nếu hosting cho phép đổi document root, có thể đặt backend ngoài `p
 5. Với database đã có dữ liệu, đọc và chạy đúng migration cần thiết; luôn thực hiện truy vấn audit trước các unique index.
 6. Xóa dữ liệu demo và tạo credential Admin mới trước khi public.
 
+Với bản production DucPhu Commerce đã tồn tại, sau khi backup hãy import riêng
+[update_portfolio_profile.sql](../backend/database/update_portfolio_profile.sql) để cập nhật tên dự án,
+thông tin tác giả và nội dung About/Contact. Script này có thể chạy lại, không đổi schema và không
+được thay thế bằng việc import lại `schema.sql` hoặc toàn bộ `seed.sql`.
+
 Không chạy test integration trên database production. Các test này có guard nhưng vẫn phải dùng database cô lập.
 
 ## 5. Cấu hình backend

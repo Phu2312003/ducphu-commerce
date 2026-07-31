@@ -36,7 +36,7 @@ export function Header() {
   const mobileNavId = `mobile-navigation-${useId()}`
   const userMenuId = `user-menu-${useId()}`
 
-  const siteName = bootstrap?.settings.site_name || 'ShoppeDucPhu'
+  const siteName = bootstrap?.settings.site_name || 'DucPhu Commerce'
   const siteLogo = bootstrap?.settings.site_logo
   const categoryLinks = useMemo(
     () => (bootstrap?.categories || []).slice(0, 4),
@@ -107,7 +107,7 @@ export function Header() {
               />
             ) : (
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-lg font-bold text-white">
-                S
+                D
               </div>
             )}
             <div>

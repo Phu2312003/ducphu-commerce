@@ -1,8 +1,10 @@
+import { ArrowUpRight, Github } from 'lucide-react'
 import { Link } from 'react-router'
 import { BannerSlider } from '../../components/user/BannerSlider'
 import { ProductCard } from '../../components/user/ProductCard'
 import { useSite } from '../../../contexts/SiteContext'
 import { PageLoader } from '../../components/shared/PageLoader'
+import { developerProfile } from '../../data/developerProfile'
 
 const productCommitments = [
   {
@@ -144,6 +146,56 @@ export function HomePage() {
           {featuredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="developer-heading"
+        className="relative overflow-hidden rounded-[2rem] bg-slate-950 px-7 py-10 text-white shadow-xl md:px-10 lg:px-12 lg:py-12"
+      >
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/3 bg-blue-600/10" />
+        <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-300">
+              Người phát triển dự án
+            </p>
+            <h2 id="developer-heading" className="mt-4 text-4xl font-black md:text-5xl">
+              {developerProfile.name}
+            </h2>
+            <p className="mt-2 text-lg font-semibold text-blue-300">{developerProfile.title}</p>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300 md:text-base">
+              {developerProfile.summary}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-500"
+              >
+                Xem hồ sơ tác giả <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={developerProfile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-2xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-900"
+              >
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+              Năng lực thể hiện trong dự án
+            </p>
+            <div className="mt-4 divide-y divide-white/10 text-sm text-slate-300">
+              {developerProfile.projectProof.map((item) => (
+                <p key={item} className="py-3 first:pt-0 last:pb-0">
+                  {item}
+                </p>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

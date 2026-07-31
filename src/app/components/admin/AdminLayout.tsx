@@ -85,7 +85,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           )}
           <div className="min-w-0">
             <p className="truncate font-bold text-blue-600">
-              {bootstrap?.settings.site_name || 'ShoppeDucPhu'}
+              {bootstrap?.settings.site_name || 'DucPhu Commerce'}
             </p>
             <p className="truncate text-sm text-slate-500">Admin Control Center</p>
           </div>

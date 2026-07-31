@@ -75,6 +75,14 @@ Chi tiết endpoint, schema và luồng nghiệp vụ nằm trong [Project Bluep
 - Thiết kế luồng checkout, đồng bộ tồn kho và thanh toán PayOS.
 - Xử lý ảnh an toàn, triển khai lên hosting và kiểm tra các luồng production quan trọng.
 
+## Tác giả
+
+**Lương Đức Phú** — Full-Stack Developer
+
+- [Portfolio](https://ducphu-cv-main.vercel.app/)
+- [GitHub](https://github.com/Phu2312003)
+- [Email](mailto:luongducphucv@gmail.com)
+
 ## Chạy local
 
 ### Yêu cầu

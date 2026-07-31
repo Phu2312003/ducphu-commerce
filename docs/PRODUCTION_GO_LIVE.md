@@ -25,6 +25,7 @@ Ví dụ tạo JWT secret bằng PowerShell:
 - [ ] Import [schema.sql](../backend/database/schema.sql) trên database mới.
 - [ ] Với database cũ, chạy audit duplicate trước migration PayOS.
 - [ ] Dùng [production_cleanup.sql](../backend/database/production_cleanup.sql) để tham khảo quy trình xóa fixture.
+- [ ] Với deployment portfolio hiện có, chạy [update_portfolio_profile.sql](../backend/database/update_portfolio_profile.sql) sau khi backup; không import lại schema/seed.
 - [ ] Tạo Admin riêng từ `rotate_admin_credentials.example.sql`; không dùng credential dùng chung hoặc commit file đã điền.
 - [ ] Không tạo hoặc công bố tài khoản Admin toàn quyền cho public demo.
 - [ ] Nếu cần reviewer truy cập, tạo tài khoản chỉ đọc, giới hạn thời gian và reset dữ liệu định kỳ.
